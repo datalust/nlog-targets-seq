@@ -84,6 +84,19 @@ namespace NLog.Targets.Seq.Tests
             Assert.Equal("42", evt["@m"]!.Value<string>());
         }
 
+        [Theory]
+        [InlineData("Value {0} and {1}", "Value 1.2345 and x")]
+        [InlineData("Value {0:N2} and {1}", "Value 1.23 and x")]
+        public void APositionalEventWithPropertiesHasNoMessageTemplate(string format, string expected)
+        {
+            var logEvent = LogEventInfo.Create(LogLevel.Info, null, null, format, new object[] { 1.2345, "x" });
+            logEvent.Properties["Extra"] = 7;
+            var evt = AssertValidJson(log => log.Log(logEvent));
+            Assert.Equal(expected, evt["@m"]!.Value<string>());
+            Assert.Null(evt["@mt"]);
+            Assert.Equal(7, evt["Extra"]!.Value<int>());
+        }
+
         [Fact]
         public void SimpleEventPropertiesAreRenderedIntoJson()
         {
