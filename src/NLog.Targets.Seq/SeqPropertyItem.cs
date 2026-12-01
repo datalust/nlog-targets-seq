@@ -26,13 +26,11 @@ namespace NLog.Targets.Seq
         /// <summary>
         /// The name of the property.
         /// </summary>
-        [RequiredParameter]
         public string Name { get; set; }
 
         /// <summary>
         /// The value of the property.
         /// </summary>
-        [RequiredParameter]
         public Layout Value { get; set; }
 
         /// <summary>

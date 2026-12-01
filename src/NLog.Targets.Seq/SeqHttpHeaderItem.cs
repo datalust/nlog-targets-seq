@@ -13,13 +13,11 @@ namespace NLog.Targets.Seq
         /// <summary>
         /// The name of the HTTP header to add.
         /// </summary>
-        [RequiredParameter]
         public string Name { get; set; }
         
         /// <summary>
         /// The value of the HTTP header.
         /// </summary>
-        [RequiredParameter]
         public Layout Value { get; set; }
     }
 }
