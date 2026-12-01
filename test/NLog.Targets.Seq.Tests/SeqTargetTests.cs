@@ -21,7 +21,7 @@ namespace NLog.Targets.Seq.Tests
 
         static void ToCompactJson(LogEventInfo evt, TextWriter output, IEnumerable<SeqPropertyItem> properties, int? maxRecursionLimit = null)
         {
-            var target = new SeqTarget();
+            var target = new SeqTarget { ServerUrl = "http://localhost:5341" };
             if (maxRecursionLimit.HasValue)
                 target.MaxRecursionLimit = maxRecursionLimit.Value;
             foreach (var prop in properties)

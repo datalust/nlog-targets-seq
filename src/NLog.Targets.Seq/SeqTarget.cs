@@ -65,7 +65,6 @@ namespace NLog.Targets.Seq
         /// <summary>
         /// The address of the Seq server to write to.
         /// </summary>
-        [RequiredParameter]
         public string ServerUrl { get => (_serverUrl as SimpleLayout)?.Text; set => _serverUrl = value ?? string.Empty; }
 
         /// <summary>
@@ -145,8 +144,16 @@ namespace NLog.Targets.Seq
         /// </summary>
         protected override void InitializeTarget()
         {
+            if (_serverUrl == null)
+                throw new NLogConfigurationException("SeqTarget ServerUrl-property must be assigned.");
+
             foreach (var prop in Properties)
             {
+                if (string.IsNullOrEmpty(prop.Name))
+                    throw new NLogConfigurationException("SeqTarget property Name must be assigned.");
+                if (prop.Value == null)
+                    throw new NLogConfigurationException($"SeqTarget property '{prop.Name}' Value must be assigned.");
+
                 var attr = new JsonAttribute(prop.Name, prop.Value, prop.AsString);
                 AddJsonAttribute(_compactLayout, attr);
             }
@@ -186,6 +193,11 @@ namespace NLog.Targets.Seq
             
                 foreach (var additionalHeader in AdditionalHeaders)
                 {
+                    if (string.IsNullOrEmpty(additionalHeader.Name))
+                        throw new NLogConfigurationException("SeqTarget header Name must be assigned.");
+                    if (additionalHeader.Value == null)
+                        throw new NLogConfigurationException($"SeqTarget header '{additionalHeader.Name}' Value must be assigned.");
+
                     _httpClient.DefaultRequestHeaders.Add(additionalHeader.Name, additionalHeader.Value.Render(nullEvent));
                 }
             }
