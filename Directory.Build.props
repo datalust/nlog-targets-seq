@@ -2,7 +2,7 @@
     <PropertyGroup>
         <LangVersion>latest</LangVersion>
         <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-        <VersionPrefix>4.0.3</VersionPrefix>
+        <VersionPrefix>6.0.0</VersionPrefix>
         <AssemblyOriginatorKeyFile>$(MSBuildThisFileDirectory)asset/nlog-targets-seq.snk</AssemblyOriginatorKeyFile>
         <SignAssembly>true</SignAssembly>
         <IncludeSymbols>true</IncludeSymbols>
