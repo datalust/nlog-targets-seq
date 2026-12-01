@@ -26,7 +26,7 @@ namespace NLog.Targets.Seq.Layouts
             _levelAttribute = new("@l", new SimpleLayout("${level}")),
             _exceptionAttribute = new("@x", new SimpleLayout("${exception:format=toString}")),
             _messageAttribute = new("@m", new FormattedMessageLayout()),
-            _messageTemplateAttribute = new("@mt", new SimpleLayout("${onhasproperties:${message:raw=true}}")),
+            _messageTemplateAttribute = new("@mt", Layout.FromMethod(evt => FormattedMessageLayout.HasMessageTemplateSyntax(evt) ? evt.Message : null, LayoutRenderOptions.ThreadAgnostic)),
             _traceIdAttribute = new("@tr", Layout.FromMethod(evt => System.Diagnostics.Activity.Current?.GetTraceId())),
             _spanIdAttribute = new("@sp", Layout.FromMethod(evt => System.Diagnostics.Activity.Current?.GetSpanId()));
 
