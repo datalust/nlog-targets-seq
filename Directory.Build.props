@@ -1,0 +1,12 @@
+<Project>
+    <PropertyGroup>
+        <LangVersion>latest</LangVersion>
+        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+        <VersionPrefix>4.1.0</VersionPrefix>
+        <AssemblyOriginatorKeyFile>$(MSBuildThisFileDirectory)asset/nlog-targets-seq.snk</AssemblyOriginatorKeyFile>
+        <SignAssembly>true</SignAssembly>
+        <IncludeSymbols>true</IncludeSymbols>
+        <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+        <NoWarn>NETSDK1138</NoWarn>
+    </PropertyGroup>
+</Project>

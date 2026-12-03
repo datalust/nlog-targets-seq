@@ -36,7 +36,7 @@ namespace NLog.Targets.Seq.Layouts
             return logEvent.FormattedMessage;
         }
 
-        bool HasMessageTemplateSyntax(LogEventInfo logEvent)
+        internal static bool HasMessageTemplateSyntax(LogEventInfo logEvent)
         {
             if (!logEvent.HasProperties)
                 return false;
